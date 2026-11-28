@@ -314,3 +314,69 @@ a.acct:hover, button.acct:hover { transform: translateY(-3px); box-shadow: var(-
 .todo-when { margin: -2px 0 14px; }
 .danger-zone { border-color: color-mix(in srgb, var(--neg) 35%, var(--stroke)); }
 .danger-zone .cico { --c: var(--neg); color: var(--neg); }
+
+/* ===================== Long challenges: day pager + locked dialog ===================== */
+.dg-pager { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.dg-pager span { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.dg-pager .icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+.modal.is-locked .modal-card { cursor: progress; }
+.modal.is-locked [data-close]:disabled { opacity: .35; cursor: not-allowed; }
+
+/* ===================== Bucket list ===================== */
+.field[hidden] { display: none; }
+.bk-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.bk-tab { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'ico count' 'name name' 'bar bar'; align-items: center; gap: 4px 8px; text-align: left; padding: 12px 14px; border-radius: var(--r); background: var(--glass); border: 1px solid var(--stroke); color: var(--muted); box-shadow: inset 0 1px 0 var(--hi); transition: transform .15s var(--ease), background .18s, border-color .18s, color .18s; touch-action: manipulation; min-width: 0; }
+.bk-tab:hover { background: var(--glass-2); transform: translateY(-1px); }
+.bk-tab[aria-selected='true'] { background: var(--gold-soft); border-color: var(--gold); color: var(--text); box-shadow: 0 8px 22px color-mix(in srgb, var(--gold) 18%, transparent), inset 0 1px 0 var(--hi); }
+.bk-tab-ico { grid-area: ico; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: var(--glass-2); color: var(--accent-text); }
+.bk-tab-count { grid-area: count; justify-self: end; font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; color: var(--text); letter-spacing: -.02em; }
+.bk-tab-count i { font-style: normal; color: var(--faint); margin: 0 1px; }
+.bk-tab-name { grid-area: name; font-weight: 800; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-tab .progress { grid-area: bar; }
+
+.bk-hero { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; padding: var(--s6); overflow: hidden;
+  background: radial-gradient(120% 150% at 0% 0%, var(--gold-soft), transparent 58%), radial-gradient(90% 120% at 100% 100%, var(--info-soft), transparent 60%), var(--glass); }
+.bk-ring { --p: 0; flex: none; width: 124px; height: 124px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--glass-3) 0); box-shadow: 0 10px 28px color-mix(in srgb, var(--gold) 20%, transparent); transition: background .6s var(--ease); }
+.bk-ring-in { width: 98px; height: 98px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--surface-solid); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .18); }
+.bk-ring-in b { font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.bk-ring-in b small { font-size: 15px; font-weight: 700; color: var(--muted); margin-left: 1px; }
+.bk-ring-in span { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+.bk-hero-main { min-width: 0; flex: 1; display: grid; gap: 8px; justify-items: start; }
+.bk-stepper { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bk-period { font-size: 24px; font-weight: 800; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.bk-line { color: var(--muted); font-weight: 500; font-size: 14px; }
+.bk-hero-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.bk-cheer { font-weight: 700; font-size: 14px; color: var(--text-2); display: flex; align-items: center; gap: 6px; }
+.bk-trophy { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: var(--gold-soft); color: var(--accent-text); }
+
+.bk-filter { margin: 0 0 14px; }
+.bk-filter:empty { display: none; }
+.bk-chip .i { color: var(--c); }
+.bk-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 10px; border-radius: 14px; transition: background .15s; }
+.bk-item + .bk-item { border-top: 1px solid var(--stroke); border-radius: 0; }
+.bk-item:hover { background: var(--glass); }
+.bk-item.done .todo-title { text-decoration: line-through; color: var(--muted); }
+.bk-item.done .bk-cat { opacity: .6; }
+.bk-meta { margin-top: 7px; display: flex; gap: 6px; flex-wrap: wrap; }
+.bk-cat { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
+.bk-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-cat-opt { cursor: pointer; }
+.bk-cat-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.bk-cat-opt span { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--glass); border: 1px solid var(--stroke); transition: background .15s, border-color .15s, color .15s; }
+.bk-cat-opt span .i { color: var(--c); }
+.bk-cat-opt:hover span { background: var(--glass-2); }
+.bk-cat-opt input:checked + span { color: var(--text); border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.bk-cat-opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.bk-static { display: flex; align-items: center; color: var(--muted); }
+@media (max-width: 560px) {
+  .bk-hero { flex-direction: column; text-align: center; gap: 14px; padding: var(--s5); }
+  .bk-hero-main { justify-items: center; }
+  .bk-stepper { justify-content: center; }
+  .bk-tabs { gap: 8px; }
+  .bk-tab { padding: 10px; }
+  .bk-tab-ico { display: none; }
+  .bk-tab { grid-template-areas: 'name count' 'bar bar'; grid-template-columns: 1fr auto; }
+  .bk-tab-count { font-size: 15px; }
+  .bk-tab-name { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .bk-ring, .bk-tab { transition: none; } }
