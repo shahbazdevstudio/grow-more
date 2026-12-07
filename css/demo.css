@@ -1,0 +1,54 @@
+/* Demo (paper) trading - uses the same tokens as the rest of the app. */
+.pill.demo { background: var(--info-soft); color: var(--info); border-color: transparent; }
+.demo-lead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: 1 1 340px; min-width: 0; }
+.demo-lead p { margin: 0; font-size: 14px; }
+
+.dcoin { position: relative; width: 46px; height: 46px; border-radius: 15px; flex: none; display: grid; place-items: center; overflow: hidden; font-size: 12px; font-weight: 800; letter-spacing: .02em; color: var(--accent-text); background: var(--gold-soft); border: 1px solid var(--stroke-2); }
+.dcoin.sm { width: 38px; height: 38px; border-radius: 12px; font-size: 10.5px; }
+.dcoin.lg { width: 54px; height: 54px; border-radius: 17px; }
+.dcoin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 5px; background: var(--glass-2); }
+.dcoin.has-img b { opacity: 0; }
+
+.price-bar { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--muted); }
+.price-line { display: flex; align-items: center; gap: 8px; }
+.price-line b { color: var(--text-2); }
+.live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 0 4px var(--pos-soft); }
+.live-dot.stale { background: var(--warn); box-shadow: 0 0 0 4px var(--warn-soft); }
+.price-warn { display: flex; align-items: center; gap: 8px; color: var(--warn); }
+.switch { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; cursor: pointer; user-select: none; }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch i { width: 38px; height: 22px; border-radius: 99px; background: var(--glass-3); border: 1px solid var(--stroke-2); position: relative; transition: background .2s; flex: none; }
+.switch i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform .2s var(--ease), background .2s; }
+.switch input:checked + i { background: var(--gold-soft); border-color: var(--gold); }
+.switch input:checked + i::after { transform: translateX(16px); background: var(--gold); }
+.switch input:focus-visible + i { box-shadow: 0 0 0 3px var(--gold-soft); }
+
+.buy-head { display: flex; align-items: center; gap: 14px; }
+.calc-box { border-radius: 16px; padding: 12px 14px; }
+.calc-rows { display: grid; gap: 6px; }
+.count-sm { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 2px; border-radius: 99px; background: var(--glass-3); font-size: 11px; font-weight: 800; }
+.chip[aria-pressed='true'] .count-sm { background: var(--gold); color: var(--gold-ink); }
+
+/* Market table: grid on desktop, two-line cards on phones */
+.market-card { padding: 4px 12px 12px; }
+.mhead, .mrow { display: grid; grid-template-columns: 34px minmax(0, 2fr) minmax(0, 1.1fr) 84px minmax(0, 1fr) 76px; align-items: center; gap: 12px; padding: 12px 8px; }
+.mhead { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--stroke); }
+.mrow + .mrow { border-top: 1px solid var(--stroke); }
+.mrow:hover { background: var(--glass); border-radius: 14px; }
+.m-coin { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.m-rank { color: var(--muted); font-weight: 700; font-size: 13px; }
+.m-price { font-weight: 800; font-variant-numeric: tabular-nums; }
+.m-chg { font-weight: 800; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.m-cap { font-size: 13.5px; font-weight: 600; }
+.trow { flex-wrap: wrap; row-gap: 10px; }
+.trow .row-sub { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .mhead { display: none; }
+  .mrow { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: 'coin price btn' 'coin chg btn'; row-gap: 2px; }
+  .m-rank, .m-cap { display: none; }
+  .m-coin { grid-area: coin; } .m-price { grid-area: price; text-align: right; } .m-chg { grid-area: chg; text-align: right; } .m-btn { grid-area: btn; }
+  .switch { margin-left: 0; }
+}
+.switch { flex: none; white-space: nowrap; font-size: 13px; }
+.asset .prod-kv b { font-size: 13.5px; white-space: nowrap; overflow-wrap: normal; }
+.asset .prod-kv > div { padding: 8px; }

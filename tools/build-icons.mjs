@@ -13,7 +13,7 @@ const ICONS = [
   'info', 'sun', 'moon', 'download', 'shield-check', 'key-round', 'timer', 'log-out', 'undo-2', 'eye', 'image', 'palette', 'globe', 'database',
   'file-json', 'file-spreadsheet', 'sliders-horizontal', 'notebook-pen', 'list-todo', 'bitcoin', 'store', 'clock', 'circle-check', 'sparkles', 'history',
   'scale', 'percent', 'tags', 'refresh-cw', 'wallet-cards', 'archive', 'archive-restore', 'delete', 'hand-coins', 'receipt-text', 'bell', 'circle-dollar-sign',
-  'layout-dashboard', 'menu', 'server', 'boxes', 'truck', 'hourglass', 'calendar-clock', 'box', 'package-plus', 'package-minus', 'shopping-cart', 'users', 'laptop', 'clipboard-list', 'badge-dollar-sign', 'warehouse', 'package-check', 'arrow-down-to-line', 'eye-off', 'bold', 'italic', 'underline', 'list', 'list-ordered', 'pin', 'pin-off', 'square-check', 'chart-line', 'sticky-note', 'eraser', 'calendar-check', 'circle-dashed', 'sunrise', 'repeat', 'house-plus', 'pie-chart', 'heart-pulse', 'graduation-cap', 'plane', 'zap', 'film', 'briefcase', 'trophy', 'star', 'mountain', 'rocket',
+  'layout-dashboard', 'menu', 'server', 'boxes', 'truck', 'hourglass', 'calendar-clock', 'box', 'package-plus', 'package-minus', 'shopping-cart', 'users', 'laptop', 'clipboard-list', 'badge-dollar-sign', 'warehouse', 'package-check', 'arrow-down-to-line', 'eye-off', 'bold', 'italic', 'underline', 'list', 'list-ordered', 'pin', 'pin-off', 'square-check', 'chart-line', 'sticky-note', 'eraser', 'calendar-check', 'circle-dashed', 'sunrise', 'repeat', 'house-plus', 'pie-chart', 'heart-pulse', 'graduation-cap', 'plane', 'zap', 'film', 'briefcase', 'trophy', 'star', 'mountain', 'rocket', 'flask-conical', 'rotate-ccw',
 ];
 
 const here = path.dirname(fileURLToPath(import.meta.url));

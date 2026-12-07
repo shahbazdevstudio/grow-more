@@ -8,6 +8,7 @@ export const ROUTES = {
   coding: { title: 'Coding', icon: 'code', main: true, group: 'business', sub: 'Web development business', load: () => import('../pages/coding.js') },
   daraz: { title: 'Daraz', icon: 'store', main: true, group: 'business', sub: 'Inventory & profit', load: () => import('../pages/daraz.js') },
   trading: { title: 'Trading', icon: 'trending-up', main: true, group: 'business', sub: 'Crypto & investments', load: () => import('../pages/trading.js') },
+  'demo-trading': { title: 'Demo Trading', icon: 'flask-conical', sub: 'Paper trading · virtual USD', highlight: 'trading', load: () => import('../pages/demoTrading.js') },
   notes: { title: 'Notes', icon: 'notebook-pen', main: true, group: 'productivity', sub: 'Your notes', load: () => import('../pages/notes.js') },
   todo: { title: 'To-Do', icon: 'list-todo', main: true, group: 'productivity', sub: 'Daily tasks', load: () => import('../pages/todo.js') },
   challenges: { title: 'Challenges', icon: 'target', main: true, group: 'productivity', sub: 'Daily goals & scores', load: () => import('../pages/challenges.js') },

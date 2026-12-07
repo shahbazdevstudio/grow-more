@@ -16,7 +16,7 @@ export default async function trading(el, { params, refresh }) {
   await reloadAccounts();
   const charts = []; let tab = ['portfolio', 'trades'].includes(params.tab) ? params.tab : 'portfolio';
   let range = mem.range; let S = null; let assets = []; let archived = []; let seq = 0; const tmap = new Map(); let list = { items: [], pag: null };
-  mount(el, html`<div class="page-head"><p>Crypto and investments, tracked by hand — no live prices, no automatic trading.</p><div class="page-actions"><button class="btn btn-primary" type="button" data-trade="buy">${icon('plus')} Record buy</button><button class="btn" type="button" data-trade="sell">${icon('arrow-down-to-line', 'i-sm')} Record sell</button></div></div><div data-tabs></div><div data-body></div>`);
+  mount(el, html`<div class="page-head"><p>Crypto and investments, tracked by hand — no live prices, no automatic trading.</p><div class="page-actions"><a class="btn btn-demo" href="#/demo-trading">${icon('flask-conical', 'i-sm')} Switch to Demo Trading</a><button class="btn btn-primary" type="button" data-trade="buy">${icon('plus')} Record buy</button><button class="btn" type="button" data-trade="sell">${icon('arrow-down-to-line', 'i-sm')} Record sell</button></div></div><div data-tabs></div><div data-body></div>`);
   const body = $('[data-body]', el);
   const drawTabs = () => mount($('[data-tabs]', el), tabsBar([['portfolio', 'Portfolio'], ['trades', 'Trades']], tab));
   const load = async () => { const [a, b, s] = await Promise.all([api.get('/trading/assets'), api.get('/trading/assets', { archived: 'true' }), api.get('/trading/summary', { range })]); assets = a.assets; archived = b.assets; S = s; };
